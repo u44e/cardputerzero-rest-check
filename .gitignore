@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+
+# build outputs
+/build/
+/build-emu/
+/port/dist/
+/port/.lvgl/
+/port/lv_conf.h
+*.o
+*.so
+*.dylib
+*.deb

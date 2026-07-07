@@ -1,0 +1,93 @@
+{
+  "name": "RestCheck",
+  "package": "rest_check",
+  "package_name": "rest_check",
+  "version": "0.1.0",
+  "app_name": "RestCheck",
+  "bin_name": "rest_check",
+  "description": "REST API verification tool for M5CardputerZero — saved requests, one-tap health-check of all endpoints, ad-hoc GET/POST/PUT/PATCH/DELETE, status + latency + pretty-JSON response viewer",
+  "maintainer": "u44e <u44e@users.noreply.github.com>",
+  "homepage": "https://github.com/u44e/cardputerzero-rest-check",
+  "runtime": "lvgl-dlopen",
+  "lvgl_version": "9.5",
+  "icon": "icon.png",
+  "entry": "app_main",
+  "event_entry": "app_event",
+  "caps": [
+    "keyboard",
+    "network",
+    "filesystem"
+  ],
+  "store": {
+    "uuid": "8eb43d1e-6b2e-499c-afad-84cf89059251",
+    "title": "RestCheck",
+    "summary": "Pocket REST API checker: saved requests, run-all health check, and pretty-JSON responses.",
+    "description": "A pocket REST client for on-site API verification. Keep a list of saved requests (method, URL, headers, body, expected status), fire any one with Enter, or run every request at once for a PASS/FAIL health-check summary. Responses show status code, latency and size, response headers, and a pretty-printed JSON body. Per-request expected-status and optional TLS-skip for self-signed test hosts.",
+    "locales": {
+      "en": {
+        "title": "RestCheck",
+        "summary": "Pocket REST API checker: saved requests, run-all health check, and pretty-JSON responses."
+      },
+      "ja": {
+        "title": "RestCheck",
+        "summary": "ポケットREST APIチェッカー。保存リクエスト・一括ヘルスチェック・JSON整形表示。"
+      }
+    },
+    "categories": [
+      "Network",
+      "Developer Tools",
+      "Utilities"
+    ],
+    "author": {
+      "github": "u44e",
+      "display_name": "u44e",
+      "website": "https://github.com/u44e"
+    },
+    "license": "MIT",
+    "commercial_use": true,
+    "source": {
+      "openness": "open-source",
+      "repository": "https://github.com/u44e/cardputerzero-rest-check"
+    },
+    "source_repo": "https://github.com/u44e/cardputerzero-rest-check",
+    "icon": "share/images/restcheck.png",
+    "screenshots": [],
+    "download": {
+      "package": "restcheck",
+      "url": "",
+      "md5": ""
+    },
+    "external_hardware": false,
+    "service": false,
+    "hdmi_output": false,
+    "permissions": {
+      "keyboard_input": true,
+      "network": true,
+      "filesystem": "full",
+      "external_hardware": false,
+      "hdmi_output": false,
+      "background_service": false,
+      "audio_output": false,
+      "microphone": false,
+      "camera": false,
+      "sensors": false,
+      "gps": false,
+      "device_id": false
+    },
+    "privacy": {
+      "collects_personal_data": false,
+      "data_leaves_device": "only to the REST endpoints the user chooses to call; no telemetry",
+      "data_retention": "saved requests are stored locally in /sdcard/restcheck.conf until the user deletes them",
+      "third_party_sharing": false
+    },
+    "risk_flags": [
+      "arbitrary network egress as an HTTP client",
+      "optional TLS verification skip (per-request insecure flag) for self-signed test hosts"
+    ],
+    "review": {
+      "status": "pending",
+      "hardware_verified": false,
+      "notes": "Built and verified in an arm64 Debian Bookworm container: the app runs headless, seeds restcheck.conf and exits cleanly on SIGTERM, and the .deb builds. NOT yet verified on physical M5CardputerZero hardware — the evdev keyboard's Fn/symbol layer and SIDE keycode plus the fbdev display path use standard Linux keycodes and await on-device keymap confirmation. Source is public (open-source, MIT)."
+    }
+  }
+}
